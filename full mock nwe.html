@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Main CBT Mock Test - 75 Questions</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f0f4f8; overflow-x: hidden; }
+        header { background: #1a4d8c; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .header-title { font-size: 20px; font-weight: bold; }
+        .timer { font-size: 22px; font-weight: bold; background: #fff; color: #d9534f; padding: 5px 15px; border-radius: 4px; border: 2px solid #d9534f; }
+        
+        .container { display: flex; height: calc(100vh - 65px); }
+        
+        .main-content { flex: 3; display: flex; flex-direction: column; background: white; margin: 10px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .subject-tabs { display: flex; background: #e9ecef; border-radius: 8px 8px 0 0; border-bottom: 2px solid #ddd; }
+        .sub-tab { padding: 10px 20px; cursor: pointer; font-weight: bold; border-right: 1px solid #ddd; }
+        .sub-tab.active { background: #fff; color: #1a4d8c; border-bottom: 2px solid #1a4d8c; margin-bottom: -2px; }
+        
+        .question-header { padding: 10px 20px; font-weight: bold; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; color: #555; }
+        .type-badge { background: #ffc107; color: #000; padding: 4px 10px; border-radius: 4px; font-size: 14px; font-weight: bold; }
+        
+        .question-body { padding: 30px; flex-grow: 1; overflow-y: auto; font-size: 18px; line-height: 1.6; }
+        .options { margin-top: 20px; }
+        .option-label { display: block; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+        .option-label:hover { background: #f1f8ff; }
+        input[type="radio"] { margin-right: 15px; transform: scale(1.2); }
+        
+        .num-input { width: 100%; max-width: 300px; padding: 12px; font-size: 18px; border: 2px solid #1a4d8c; border-radius: 5px; margin-top: 20px; box-sizing: border-box; outline: none; }
+        .num-input:focus { border-color: #28a745; box-shadow: 0 0 5px rgba(40,167,69,0.5); }
+        
+        .controls { padding: 15px 20px; background: #f8f9fa; border-top: 1px solid #ddd; display: flex; justify-content: space-between; border-radius: 0 0 8px 8px; }
+        button { padding: 10px 25px; font-size: 16px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; transition: opacity 0.2s; }
+        button:hover { opacity: 0.9; }
+        .btn-prev { background: #6c757d; color: white; margin-right: 10px;}
+        .btn-clear { background: #ffc107; color: black; }
+        .btn-next { background: #28a745; color: white; }
+        
+        .sidebar { flex: 1; background: white; margin: 10px 10px 10px 0; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .sidebar-header { background: #1a4d8c; color: white; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; font-weight: bold; }
+        .palette-container { padding: 15px; overflow-y: auto; flex-grow: 1; }
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        
+        .q-num { height: 40px; display: flex; justify-content: center; align-items: center; border-radius: 5px; cursor: pointer; font-weight: bold; border: 1px solid #ccc; background: #e9ecef; color: #333; }
+        .q-num.active { border: 2px solid #000; box-shadow: inset 0 0 5px rgba(0,0,0,0.2); }
+        .q-num.answered { background: #28a745; color: white; border-color: #28a745; }
+        .q-num.not-answered { background: #dc3545; color: white; border-color: #dc3545; }
+        
+        .submit-area { padding: 15px; border-top: 1px solid #ddd; text-align: center; }
+        .btn-submit { background: #17a2b8; color: white; width: 100%; padding: 12px; font-size: 18px; }
+
+        /* Report Card Styles */
+        #report-card { display: none; padding: 40px; text-align: center; background: white; height: 100vh; overflow-y: auto;}
+        .rc-header { font-size: 32px; color: #1a4d8c; font-weight: bold; margin-bottom: 20px; }
+        .rc-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+        .stat-box { background: #f8f9fa; padding: 20px; border-radius: 8px; width: 150px; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .stat-val { font-size: 28px; font-weight: bold; margin-top: 10px; }
+        .stat-box.score { border-color: #1a4d8c; color: #1a4d8c; }
+        .stat-box.correct { border-color: #28a745; color: #28a745; }
+        .stat-box.incorrect { border-color: #dc3545; color: #dc3545; }
+        table { width: 90%; max-width: 800px; margin: 0 auto; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; font-size: 16px; text-align: center; }
+        th { background: #1a4d8c; color: white; }
+    </style>
+</head>
+<body>
+
+<header id="test-header">
+    <div class="header-title">JEE Main - Full Syllabus Mock Test (75 Questions)</div>
+    <div id="timer" class="timer">180:00</div>
+</header>
+
+<div class="container" id="test-container">
+    <div class="main-content">
+        <div class="subject-tabs">
+            <div class="sub-tab active" id="tab-0" onclick="switchSubject(0)">Physics</div>
+            <div class="sub-tab" id="tab-1" onclick="switchSubject(25)">Chemistry</div>
+            <div class="sub-tab" id="tab-2" onclick="switchSubject(50)">Mathematics</div>
+        </div>
+        <div class="question-header">
+            <span id="q-title">Question 1</span>
+            <span id="q-type" class="type-badge">Single Choice Type (+4 / -1)</span>
+        </div>
+        <div class="question-body">
+            <div id="q-text"></div>
+            <div id="options" class="options"></div>
+        </div>
+        <div class="controls">
+            <div>
+                <button class="btn-prev" onclick="prevQuestion()">Previous</button>
+                <button class="btn-clear" onclick="clearResponse()">Clear Response</button>
+            </div>
+            <button class="btn-next" onclick="nextQuestion()">Save & Next</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-header">Question Palette</div>
+        <div class="palette-container">
+            <div class="palette-grid" id="palette"></div>
+        </div>
+        <div class="submit-area">
+            <button class="btn-submit" onclick="submitTestConfirm()">Submit Test</button>
+        </div>
+    </div>
+</div>
+
+<div id="report-card">
+    <div class="rc-header">Candidate Report Card</div>
+    <div class="rc-stats">
+        <div class="stat-box score"><div>Total Score</div><div class="stat-val" id="rc-score">0</div></div>
+        <div class="stat-box correct"><div>Correct</div><div class="stat-val" id="rc-correct">0</div></div>
+        <div class="stat-box incorrect"><div>Incorrect</div><div class="stat-val" id="rc-incorrect">0</div></div>
+        <div class="stat-box" style="border-color:#6c757d; color:#6c757d;"><div>Accuracy</div><div class="stat-val" id="rc-accuracy">0%</div></div>
+    </div>
+    
+    <h3>Subject-wise Analysis</h3>
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Attempted</th>
+            <th>Correct</th>
+            <th>Incorrect</th>
+            <th>Marks</th>
+        </tr>
+        <tr>
+            <td>Physics</td>
+            <td id="phy-att">0</td><td id="phy-cor">0</td><td id="phy-inc">0</td><td id="phy-marks">0</td>
+        </tr>
+        <tr>
+            <td>Chemistry</td>
+            <td id="che-att">0</td><td id="che-cor">0</td><td id="che-inc">0</td><td id="che-marks">0</td>
+        </tr>
+        <tr>
+            <td>Mathematics</td>
+            <td id="mat-att">0</td><td id="mat-cor">0</td><td id="mat-inc">0</td><td id="mat-marks">0</td>
+        </tr>
+    </table>
+    <br><br>
+    <button class="btn-submit" style="width: 250px;" onclick="location.reload()">Re-Take Test</button>
+</div>
+
+<script>
+    const questions = [
+        // ================= PHYSICS (1-25) =================
+        // Physics MCQs (1-20)
+        { subj: "Physics", type: "mcq", q: "A radius vector of point A relative to the origin varies with time t as \\(\\vec{r}=at\\hat{i}-bt^{2}\\hat{j}\\) where a and b are constants. Find the equation of the point's trajectory.", options: ["\\(y=-\\frac{b}{a^{2}}x^{2}\\)", "\\(y=-\\frac{b}{a^{2}}x^{3}\\)", "\\(y=-\\frac{b}{a^{2}}x\\)", "\\(y=\\frac{b}{a^{2}}x^{2}\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "The mass of a racing car, including driver but not fuel, is 500 kg. When approaching a bend, the car decelerates from a speed of 50 m/s to 30 m/s with the brakes exerting a fixed retarding force of 7000N. When the car is almost out of fuel, the time to decelerate is \\(t_{1}\\). With a full load of 130 kg fuel, the time is \\(t_{2}\\). The difference \\((t_{2}-t_{1})\\) is:", options: ["0.37 s", "0.56 s", "0.93 s", "1.43 s"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "A block of mass m lying on a rough horizontal plane is acted upon by a horizontal force P and another force Q inclined at an angle \\(\\theta\\) to the vertical. The block remains in equilibrium if the coefficient of friction is:", options: ["\\(\\frac{P+Q\\sin\\theta}{mg+Q\\cos\\theta}\\)", "\\(\\frac{P\\cos\\theta+Q}{mg-Q\\sin\\theta}\\)", "\\(\\frac{P+Q\\cos\\theta}{mg+Q\\sin\\theta}\\)", "\\(\\frac{P\\sin\\theta-Q}{mg-Q\\cos\\theta}\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "A pendulum of mass m and length l is released from rest in a horizontal position. A nail at a distance d below the pivot causes the mass to move along a circular path. The minimum distance d for the mass to swing completely round the circle is:", options: ["\\(\\frac{2l}{5}\\)", "\\(\\frac{3l}{5}\\)", "\\(\\frac{4l}{5}\\)", "\\(\\frac{l}{2}\\)"], ans: 1 },
+        { subj: "Physics", type: "mcq", q: "A particle of mass m moving with horizontal speed 6 m/s collides elastically with a heavier particle M (where \\(m \\ll M\\)) moving at 4 m/s in the same direction. Speed of lighter particle after collision is:", options: ["2 m/s in its initial direction", "2 m/s opposite to initial direction", "4 m/s opposite to initial direction", "4 m/s in initial direction"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "A rigid massless beam is balanced by a particle of mass 4m on the LHS at distance X, and a pulley system on the RHS at distance Y. If the pulley has mass m and two hanging masses m and 2m, what is the ratio X/Y?", options: ["1/2", "5/6", "3/4", "11/12"], ans: 3 },
+        { subj: "Physics", type: "mcq", q: "One end of a spring of force constant k is fixed to a vertical wall and the other to a block of mass m resting on a smooth horizontal surface. A second wall is at distance \\(x_0\\). The spring is compressed by \\(2x_0\\) and released. Time taken to strike the wall is:", options: ["\\(\\frac{1}{6}\\pi\\sqrt{\\frac{m}{k}\\)}", "\\(\\sqrt{\\frac{m}{k}\\)}", "\\(\\frac{2\\pi}{3}\\sqrt{\\frac{m}{k}\\)}", "\\(\\frac{\\pi}{4}\\sqrt{\\frac{m}{k}\\)}"], ans: 2 },
+        { subj: "Physics", type: "mcq", q: "A sound wave is travelling in a uniform pipe with gas of adiabatic exponent \\(\\gamma\\). If u is particle velocity and c is wave velocity, relative change in pressure \\(\\frac{dP}{P}\\) is:", options: ["\\(\\frac{u}{\\gamma c}\\)", "\\(\\gamma\\sqrt{\\frac{u}{c}}\\)", "\\(\\gamma\\left(\\frac{u}{c}\\right)\\)", "\\(\\frac{u^2}{\\gamma c^2}\\)"], ans: 2 },
+        { subj: "Physics", type: "mcq", q: "A small cube of mass M starts at rest from height 4R and slides down a frictionless track around a loop of radius R. The force which the track exerts on the cube at the top point of the loop is:", options: ["3Mg", "Mg", "2Mg", "Cube will not reach the top"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "AB represents a segment of infinite uniformly charged wire of density \\(\\lambda\\). A charge \\(q_0\\) is taken from point P (distance r) to Q (distance 2r). Work done by external force is:", options: ["\\(\\frac{q_0\\lambda}{2\\pi\\epsilon_0}\\ln\\left(\\frac{1}{2}\\right)\\)", "\\(\\frac{q_0\\lambda}{2\\pi\\epsilon_0}\\ln 2\\)", "\\(\\frac{q_0\\lambda}{2\\pi\\epsilon_0}\\ln\\left(\\frac{1}{4}\\right)\\)", "\\(\\frac{q_0\\lambda}{2\\pi\\epsilon_0}\\ln 4\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "In a circuit with two switches S1 and S2 connected to ground, current will flow through branch A-B if:", options: ["both S1 and S2 are open", "S1 is open, S2 is closed", "S1 is closed, S2 is open", "S1 and S2 both are closed"], ans: 3 },
+        { subj: "Physics", type: "mcq", q: "A copper wire of nonuniform cross section carries current toward right for sectors A, B, and C (Area A < B < C). Which is incorrect?", options: ["\\(i_B > i_A > i_C\\)", "\\(E_B > E_A > E_C\\)", "\\(V_B > V_A > V_C\\)", "\\(J_B > J_A > J_C\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "The plates S and T of an uncharged parallel plate capacitor are connected across a battery, then disconnected. The system is in equilibrium with a spring. Magnitude of charge on one plate is:", options: ["\\(\\sqrt{2mgA\\epsilon_0}\\)", "\\(\\sqrt{\\frac{4mgA\\epsilon_0}{k}}\\)", "\\(\\sqrt{mgA\\epsilon_0}\\)", "\\(\\sqrt{\\frac{2mgA\\epsilon_0}{k}}\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "A finite straight wire AB carrying current i is kept along x-axis from -3a/4 to 4a/3. Magnetic field at point P(0, a, 0) is:", options: ["\\(\\frac{\\mu_0 i}{20\\pi a}\\hat{k}\\)", "\\(\\frac{\\mu_0 i}{20\\pi a}(-\\hat{k})\\)", "\\(\\frac{7\\mu_0 i}{20\\pi a}(-\\hat{k})\\)", "\\(\\frac{7\\mu_0 i}{20\\pi a}(\\hat{k})\\)"], ans: 3 },
+        { subj: "Physics", type: "mcq", q: "A string is wrapped around a solid cylinder of mass M. One end is held and the cylinder is released from rest. Acceleration of the cylinder is:", options: ["\\(2g/3\\)", "\\(g\\)", "\\(g/3\\)", "\\(g/2\\)"], ans: 0 },
+        { subj: "Physics", type: "mcq", q: "An optical fiber has refractive index n and is surrounded by free space. What angles of incidence \\(\\theta\\) result in total internal reflection?", options: ["\\(\\theta > \\sin^{-1}(\\sqrt{n^2-1})\\)", "\\(\\theta < \\sin^{-1}(\\sqrt{n^2-1})\\)", "\\(\\theta < \\sin^{-1}(\\sqrt{n^2+1})\\)", "\\(\\sin^{-1}(\\sqrt{n^2-1}) < \\theta < \\sin^{-1}(\\sqrt{n^2+1})\\)"], ans: 1 },
+        { subj: "Physics", type: "mcq", q: "A body of mass 2M (M is mass of Earth) starts from rest at height \\(H \\ll R\\) above Earth's surface. Time to reach Earth's surface is:", options: ["\\(\\sqrt{2H/g}\\)", "\\(\\sqrt{H/g}\\)", "\\(\\sqrt{2H/3g}\\)", "\\(\\sqrt{4H/3g}\\)"], ans: 2 },
+        { subj: "Physics", type: "mcq", q: "Volume of bulb of mercury thermometer is \\(V_0\\) at \\(0^\\circ C\\). Linear expansion of glass is \\(\\alpha_g\\), cubical of mercury is \\(\\gamma_m\\). Length of mercury column at \\(T^\\circ C\\) is:", options: ["\\(\\frac{V_0 T(\\gamma_m + 3\\alpha_g)}{A_0 (1+2\\alpha_g T)}\\)", "\\(\\frac{V_0 T(\\gamma_m - 3\\alpha_g)}{A_0 (1+2\\alpha_g T)}\\)", "\\(\\frac{V_0 T(\\gamma_m + 2\\alpha_g)}{A_0 (1+3\\alpha_g T)}\\)", "\\(\\frac{V_0 T(\\gamma_m - 2\\alpha_g)}{A_0 (1+3\\alpha_g T)}\\)"], ans: 1 },
+        { subj: "Physics", type: "mcq", q: "Vessels A and B contain equal monoatomic gas. Piston A is fixed, B is free. Same heat absorbed. If B's internal energy increases by 100 J, change in internal energy of A is:", options: ["100 J", "500/3 J", "250 J", "None of these"], ans: 1 },
+        { subj: "Physics", type: "mcq", q: "A uniform rod rotates in a gravity-free region with constant angular velocity. Tensile stress variation with distance x is proportional to:", options: ["\\(L^2 - x^2\\)", "\\(L - x\\)", "\\(L^2 + x^2\\)", "\\(x^2\\)"], ans: 0 },
+        
+        // Physics Numericals (21-25)
+        { subj: "Physics", type: "numerical", q: "In a cyclic process, internal energy increases by 350J at const volume, expands adiabatically, then returns isobarically with 60J work done on gas and internal energy decreasing by 200J. Magnitude of change in internal energy during adiabatic expansion is:", ans: 150 },
+        { subj: "Physics", type: "numerical", q: "Monochromatic light of 660 nm and 48 W falls on a plate at distance \\(\\sqrt{\\pi}\\) m. Number of photons striking per \\(cm^2\\) per sec is \\(10 \\times 10^{2y}\\). Value of y is:", ans: 7 },
+        { subj: "Physics", type: "numerical", q: "A square loop 10 cm on each side is in xy plane. Infinite wire is at z=12 cm carrying 65A. Loop carries 78A. What is torque (in \\(\\mu N\\cdot m\\)) on loop?", ans: 36 },
+        { subj: "Physics", type: "numerical", q: "Concave mirror produces inverted image. Distance between object and image is 12 cm and lateral magnification is -2. Focal length (in cm) is:", ans: 8 },
+        { subj: "Physics", type: "numerical", q: "AC circuit with \\(X_C = 50\\sqrt{2}\\Omega\\) and \\(X_L = 50\\sqrt{2}\\Omega\\). Source is 100V. Current passing through source (in A) is:", ans: 2 },
+
+        // ================= CHEMISTRY (26-50) =================
+        // Chemistry MCQs (26-45)
+        { subj: "Chemistry", type: "mcq", q: "\\(\\alpha\\)-D-(+)-glucose and \\(\\beta\\)-D-(+) glucose molecules are:", options: ["Enantiomers", "Anomers", "Structural isomers", "Homomers"], ans: 1 },
+        { subj: "Chemistry", type: "mcq", q: "Lactose on treatment with \\(H_2O / H^+\\) gives:", options: ["D-Galactose", "D-Glucose & D-Galactose", "D-Glucose & D-Fructose", "D-Fructose"], ans: 1 },
+        { subj: "Chemistry", type: "mcq", q: "For the reaction, \\(A \\rightarrow nB\\). At the point of intersection of the two curves (Concentration vs Time), the concentration of B is given by:", options: ["\\(\\frac{nA_0}{2}\\)", "\\(\\frac{A_0}{n-1}\\)", "\\(\\frac{nA_0}{n+1}\\)", "\\(\\frac{n-1}{n+1}A_0\\)"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "Calculate \\(\\Delta_f H^\\circ\\) (in kJ/mol) for \\(Cr_2O_3\\) from \\(\\Delta_r G^\\circ = -2093.4\\) kJ/mol and entropies \\(S^\\circ(Cr)=24, S^\\circ(O_2)=205, S^\\circ(Cr_2O_3)=81\\) at \\(27^\\circ C\\).", options: ["-2258.1", "-1129.05", "-964.35", "None"], ans: 1 },
+        { subj: "Chemistry", type: "mcq", q: "Given molar conductivities at \\(25^\\circ C\\): HCl (426), NaCl (126), NaC (83). Conductivity of 0.001 M crotonic acid is \\(3.83 \\times 10^{-5}\\). Ionization constant is:", options: ["\\(10^{-5}\\)", "\\(1.11 \\times 10^{-5}\\)", "\\(1.11 \\times 10^{-4}\\)", "0.01"], ans: 1 },
+        { subj: "Chemistry", type: "mcq", q: "\\(H_2O_2\\) is oxidised by \\(MnO_4^-\\) in acidic medium. Grams of \\(O_2\\) produced from \\(1.5 \\times 10^{-3}\\) moles of \\(MnO_4^-\\) and 1.7 mg of \\(H_2O_2\\) is:", options: ["\\(1.6 \\times 10^{-3}\\)", "\\(2.5 \\times 10^{-3}\\)", "\\(7.5 \\times 10^{-4}\\)", "\\(0.35 \\times 10^{-5}\\)"], ans: 0 },
+        { subj: "Chemistry", type: "mcq", q: "Which of the following statements about \\(Na_2O_2\\) is not correct?", options: ["Oxidises \\(Cr^{3+}\\) to \\(CrO_4^{2-}\\) in acid medium", "It is diamagnetic in nature", "It is the super oxide of sodium", "It is a derivative of \\(H_2O_2\\)"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "Xenon Tetrafluoride, \\(XeF_4\\) geometry is:", options: ["Tetrahedral", "Square planar", "Square pyramidal", "See-saw shape"], ans: 1 },
+        { subj: "Chemistry", type: "mcq", q: "The electronegativities of H, O, F, S, and Cl increase in the order:", options: ["\\(H < O < F < S < Cl\\)", "\\(Cl < H < O < F < S\\)", "\\(H < S < O < Cl < F\\)", "\\(H < S < Cl < O < F\\)"], ans: 3 },
+        { subj: "Chemistry", type: "mcq", q: "The IUPAC name of open chain glucose is:", options: ["2, 3, 4, 5, 6-pentahydroxy caproaldehyde", "2, 3, 4, 5, 6-penta hydroxyl hexaldehyde", "2, 3, 4, 5, 6-pentahydroxy hexanal", "1-oxo-2, 3, 4, 5, 6 penta hydroxyl hexane"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "The most stable isomer of glucose in aqueous solution is:", options: ["Aldehydic form", "\\(\\alpha\\)-form", "keto form", "\\(\\beta\\)-form"], ans: 3 },
+        { subj: "Chemistry", type: "mcq", q: "The dipole moment of o, p and m-dichlorobenzene will be in the order:", options: ["\\(o > p > m\\)", "\\(p > o > m\\)", "\\(m > o > p\\)", "\\(o > m > p\\)"], ans: 3 },
+        { subj: "Chemistry", type: "mcq", q: "Which of the following complexes has a geometry different from others?", options: ["\\([NiCl_4]^{2-}\\)", "\\(Ni(CO)_4\\)", "\\([Ni(CN)_4]^{2-}\\)", "\\([Zn(NH_3)_4]^{2+}\\)"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "Number of ligands which are stronger than \\(NH_3\\) out of \\(NO_2^-\\), NCS, \\(F^-\\), \\(C_2O_4^{2-}\\), en, Cl, CN:", options: ["2", "4", "3", "5"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "Arrange ions according to magnetic moments: (A) \\(V^{+4}\\), (B) \\(Mn^{+4}\\), (C) \\(Fe^{+3}\\), (D) \\(Ni^{+2}\\)", options: ["B > C > A > D", "C > D > B > A", "C > B > D > A", "A > D > C > B"], ans: 2 },
+        { subj: "Chemistry", type: "mcq", q: "\\(BO_3^{3-} + H_2SO_4 \\rightarrow (P)\\) (White fumes). \\(BO_3^{3-} + H_2SO_4 + C_2H_5OH \\rightarrow (Q)\\) (Green flame). P & Q are:", options: ["\\(H_3BO_3, H_3BO_3\\)", "\\((C_2H_5)_3BO_3, H_3BO_3\\)", "\\((C_2H_5)_3BO_3, (C_2H_5)_3BO_3\\)", "\\(H_3BO_3, (C_2H_5)_3BO_3\\)"], ans: 3 },
+        { subj: "Chemistry", type: "mcq", q: "A compound with acidic OH, COOH and terminal alkyne reacts with 2 moles of \\(NaNH_2\\). The major product formed by deprotonation is:", options: ["Deprotonation of COOH and Phenolic OH", "Deprotonation of Alkyne and COOH", "Deprotonation of Alkyne and Phenolic OH", "None of these"], ans: 0 },
+        { subj: "Chemistry", type: "mcq", q: "Which of the following order of polarising power is correct?", options: ["\\(Na^+ < Mg^{+2} < Al^{+3}\\)", "\\(Al^{+3} < Mg^{+2} < Na^+\\)", "\\(Mg^{+2} < Na^+ < Al^{+3}\\)", "\\(Al^{+3} < Na^+ < Mg^{+2}\\)"], ans: 0 },
+        { subj: "Chemistry", type: "mcq", q: "Which of the following order of covalent character is correct?", options: ["\\(LiF < LiCl < LiBr < LiI\\)", "\\(LiI < LiBr < LiCl < LiF\\)", "\\(LiCl < LiF < LiI < LiBr\\)", "None of these"], ans: 0 },
+        { subj: "Chemistry", type: "mcq", q: "Solubility of alkaline earth metal carbonates in water:", options: ["Increases down the group", "Decreases down the group", "Remains same", "First increases then decreases"], ans: 1 },
+
+        // Chemistry Numericals (46-50)
+        { subj: "Chemistry", type: "numerical", q: "Total number of enols possible from the major product of PCC oxidation of 3,5-heptanediol (including stereoisomers) is:", ans: 6 },
+        { subj: "Chemistry", type: "numerical", q: "Final pH of 1L of 0.1 M HCN to which 0.025 mol \\(NiCl_2\\) is added (forming \\([Ni(CN)_4]^{2-}\\), given \\(K_a=10^{-10}\\)):", ans: 4 },
+        { subj: "Chemistry", type: "numerical", q: "Enthalpy of formation for \\(H_2O_2(l)\\) in kJ/mol using standard Hess's Law data provided in typical problems is generally:", ans: -187 },
+        { subj: "Chemistry", type: "numerical", q: "1gm dry algae absorbs 5 mol \\(CO_2\\) per hour. Time required (in sec) to double weight (stored as starch) is:", ans: 24 },
+        { subj: "Chemistry", type: "numerical", q: "For a Zero order reaction, \\(k = 1.25 \\times 10^{-4}\\). Initial conc 0.250 M. Total time for complete conversion (in mins) is:", ans: 33 },
+
+        // ================= MATHEMATICS (51-75) =================
+        // Mathematics MCQs (51-70)
+        { subj: "Mathematics", type: "mcq", q: "If \\(x_1 > 0\\) for \\(i=1..50\\) and \\(x_1 + x_2 + ... + x_{50} = 50\\), minimum value of \\(\\sum \\frac{1}{x_i}\\) is:", options: ["50", "\\((50)^2\\)", "\\((50)^3\\)", "\\((50)^4\\)"], ans: 1 },
+        { subj: "Mathematics", type: "mcq", q: "The sum of the first n-terms of the series \\(1^2+2.2^2 +3^2 +2.4^2 +5^2 +2.6^2+...\\) when n is even is:", options: ["\\(\\frac{n(n+1)^{2}}{4}\\)", "\\(\\frac{n^{2}(n+2)}{4}\\)", "\\(\\frac{n(n+1)^{2}}{2}\\)", "\\(\\frac{n(n+2)^{2}}{4}\\)"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "A ball falls from a height of 100 mts. on a floor. If in each rebound it describes 4/5 height of the previous falling height, then the total distance travelled by the ball before coming to rest is :", options: ["800 mts", "500 mts", "1000 mts", "900 mts"], ans: 3 },
+        { subj: "Mathematics", type: "mcq", q: "If a, b, c are in G.P., then the equations \\(ax^2+2bx+c=0\\) and \\(dx^2+2ex+f=0\\) have a common root if \\(d/a, e/b, f/c\\) are in:", options: ["A.P.", "G.P.", "H.P.", "none of these"], ans: 0 },
+        { subj: "Mathematics", type: "mcq", q: "Find the fractional value of \\(0.32\\overline{58}\\) :", options: ["\\(\\frac{3226}{9900}\\)", "\\(\\frac{3216}{9990}\\)", "\\(\\frac{3226}{9990}\\)", "\\(\\frac{3226}{9999}\\)"], ans: 0 },
+        { subj: "Mathematics", type: "mcq", q: "Sum up to 16 terms of the series \\(\\frac{1^3}{1} + \\frac{1^3+2^3}{1+3} + \\frac{1^3+2^3+3^3}{1+3+5} + ...\\)", options: ["450", "456", "446", "None"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(a_1, a_2... a_n\\) are in A.P. such that \\(a_4 - a_7 + a_{10} = m\\), then the sum of first 13 terms of this A.P. is:", options: ["15m", "10m", "12m", "13m"], ans: 3 },
+        { subj: "Mathematics", type: "mcq", q: "Along a road lies an odd number of stones placed at intervals of 10 m. A man carried them around the middle stone covering 4.8 km. Number of stones is:", options: ["15", "29", "31", "35"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "Let \\(s_1, s_2, s_3\\) and \\(t_1, t_2, t_3\\) be arithmetic sequences such that \\(s_1=t_1\\ne 0\\); \\(s_2=2t_2\\) and sum of 10 terms of S = sum of 15 terms of T. Value of \\(\\frac{s_2-s_1}{t_2-t_1}\\) is:", options: ["8/3", "3/2", "19/8", "2"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(abcd = 1\\) where a, b, c, d are positive reals then the minimum value of \\(a^2+b^2+c^2+d^2+ab+ac+ad+bc+bd+cd\\) is:", options: ["6", "10", "12", "20"], ans: 1 },
+        { subj: "Mathematics", type: "mcq", q: "In an A.P. with first term 'a' and common diff 'd', the ratio 'p' of sum of first n terms to sum of next n terms does not depend on n. Then:", options: ["a/d=1/2, p=1/3", "p=1/2, a/d=1/2", "a/d=1/3, p=1/2", "p=1/3, a/d=1/3"], ans: 0 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(x \\in R\\), the numbers \\((5^{1+x}+5^{1-x}), a/2, (25^x+25^{-x})\\) form an A.P. then 'a' can be equal to:", options: ["12", "11", "9", "10"], ans: 0 },
+        { subj: "Mathematics", type: "mcq", q: "An H.M. is inserted between 1/3 and an unknown number. If we diminish the reciprocal of the inserted number by 6, it is the G.M. of reciprocal of 1/3 and that of unknown number. Unknown number is:", options: ["27", "1/27", "1/5", "21"], ans: 1 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(S=1^2+3^2+5^2+...+(99)^2\\) then the value of \\(2^2+4^2+6^2+...+(100)^2\\) is:", options: ["S+2550", "172700", "173700", "S+5050"], ans: 3 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(t_n = \\frac{1}{4}(n+2)(n+3)\\), then \\(\\frac{1}{t_1}+\\frac{1}{t_2}+...+\\frac{1}{t_{2003}}\\) is:", options: ["4006/3006", "4003/3007", "4006/3008", "4006/3009"], ans: 3 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(log_5 2, log_5(2^x-3)\\) and \\(log_5(\\frac{17}{2}+2^{x-1})\\) are in A.P., then x is:", options: ["0", "-1", "3", "4"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(S_1, S_2, S_3\\) are sum of first n natural numbers, their squares, cubes respectively, then \\(\\frac{S_3(1+8S_1)}{S_2^2}\\) is:", options: ["1", "3", "9", "10"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "Let \\(a = \\frac{1^2}{1} + \\frac{2^2}{3} + ... + \\frac{1001^2}{2001}\\) and \\(b = \\frac{1^2}{3} + \\frac{2^2}{5} + ... + \\frac{1001^2}{2003}\\). Find \\([a-b]\\) where [.] is GIF:", options: ["500", "501", "1000", "1001"], ans: 0 },
+        { subj: "Mathematics", type: "mcq", q: "The value of \\((0.16)^{log_{2.5}(\\frac{1}{3}+\\frac{1}{3^2}+...)}\\) is:", options: ["2", "3", "4", "None"], ans: 2 },
+        { subj: "Mathematics", type: "mcq", q: "If \\(3 + \\frac{1}{4}(3+d) + \\frac{1}{4^2}(3+2d) + ... \\infty = 8\\) then the value of d is:", options: ["9", "5", "1", "None"], ans: 0 },
+        
+        // Mathematics Numericals (71-75)
+        { subj: "Mathematics", type: "numerical", q: "Ratio of \\(\\frac{(666...6)^2 + (888...8)}{(111...1)^2}\\) where each number has n digits is:", ans: 4 },
+        { subj: "Mathematics", type: "numerical", q: "Let \\(x_n = \\frac{2n^2+n+1}{2n^2-3n+2}\\). Product of \\(x_n\\) evaluated algebraically yields an integer value. The constant limit evaluates to:", ans: 2 },
+        { subj: "Mathematics", type: "numerical", q: "If the roots of \\(x^3+ax^2+bx+c=0\\) are three consecutive positive integers, then the value of \\(\\frac{a^2}{b+1}\\) is equal to:", ans: 3 },
+        { subj: "Mathematics", type: "numerical", q: "Let \\(A=A^T A\\) and \\(A=[5a, -b; 3, 2]\\). Value of \\(5a+b\\) is:", ans: 13 },
+        { subj: "Mathematics", type: "numerical", q: "The number of values of k for which the system \\(4x+ky+2z=0\\), \\(kx+4y+z=0\\), \\(x+2y+z=0\\) has a non-zero solution is:", ans: 2 }
+    ];
+
+    let currentQ = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let visited = new Array(questions.length).fill(false);
+
+    function switchSubject(startIndex) {
+        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
+        if(startIndex === 0) document.getElementById('tab-0').classList.add('active');
+        if(startIndex === 25) document.getElementById('tab-1').classList.add('active');
+        if(startIndex === 50) document.getElementById('tab-2').classList.add('active');
+        loadQuestion(startIndex);
+    }
+
+    function loadQuestion(index) {
+        visited[index] = true;
+        currentQ = index;
+        
+        // Update Tabs automatically
+        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
+        if(index < 25) document.getElementById('tab-0').classList.add('active');
+        else if(index < 50) document.getElementById('tab-1').classList.add('active');
+        else document.getElementById('tab-2').classList.add('active');
+
+        let q = questions[index];
+        document.getElementById('q-title').innerText = "Question " + (index + 1) + " (" + q.subj + ")";
+        document.getElementById('q-type').innerText = q.type === 'mcq' ? "Multiple Choice (+4 / -1)" : "Numerical Type (+4 / 0)";
+        document.getElementById('q-text').innerHTML = q.q;
+        
+        let optHtml = "";
+        if (q.type === 'mcq') {
+            q.options.forEach((opt, i) => {
+                let checked = userAnswers[index] === i ? "checked" : "";
+                optHtml += `
+                    <label class="option-label">
+                        <input type='radio' name='opt' value='${i}' ${checked} onclick="markAnswer(${i})"> 
+                        ${opt}
+                    </label>`;
+            });
+        } else {
+            let val = userAnswers[index] !== null ? userAnswers[index] : "";
+            optHtml += `<input type='number' step='any' class='num-input' value='${val}' placeholder='Type your answer here...' oninput="markAnswer(this.value)">`;
+        }
+        document.getElementById('options').innerHTML = optHtml;
+        renderPalette();
+        
+        // Render MathJax correctly
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function markAnswer(val) {
+        if(questions[currentQ].type === 'numerical') {
+            userAnswers[currentQ] = val === "" ? null : parseFloat(val);
+        } else {
+            userAnswers[currentQ] = val;
+        }
+        renderPalette();
+    }
+
+    function renderPalette() {
+        let html = "";
+        for(let i = 0; i < questions.length; i++) {
+            let className = "q-num";
+            if (i === currentQ) className += " active";
+            if (userAnswers[i] !== null) className += " answered";
+            else if (visited[i]) className += " not-answered";
+            
+            html += `<div class="${className}" onclick="loadQuestion(${i})">${i+1}</div>`;
+        }
+        document.getElementById('palette').innerHTML = html;
+    }
+
+    function nextQuestion() {
+        if (currentQ < questions.length - 1) {
+            loadQuestion(currentQ + 1);
+        } else {
+            renderPalette();
+            alert("This is the last question. Please review your answers or submit the test.");
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQ > 0) loadQuestion(currentQ - 1);
+    }
+
+    function clearResponse() {
+        userAnswers[currentQ] = null;
+        loadQuestion(currentQ);
+    }
+
+    function submitTestConfirm() {
+        if(confirm("Are you sure you want to final submit the test?")) {
+            generateReportCard();
+        }
+    }
+
+    function generateReportCard() {
+        document.getElementById('test-container').style.display = 'none';
+        document.getElementById('test-header').style.display = 'none';
+        document.getElementById('report-card').style.display = 'block';
+
+        let stats = {
+            Physics: { att: 0, cor: 0, inc: 0, marks: 0 },
+            Chemistry: { att: 0, cor: 0, inc: 0, marks: 0 },
+            Mathematics: { att: 0, cor: 0, inc: 0, marks: 0 }
+        };
+
+        let totalScore = 0, totalCor = 0, totalInc = 0, totalAtt = 0;
+
+        userAnswers.forEach((ans, i) => {
+            let subj = questions[i].subj;
+            let qType = questions[i].type;
+
+            if (ans !== null) {
+                stats[subj].att++;
+                totalAtt++;
+                
+                let isCorrect = false;
+                if(qType === 'mcq') {
+                    isCorrect = (ans === questions[i].ans);
+                } else {
+                    isCorrect = (parseFloat(ans) === parseFloat(questions[i].ans));
+                }
+
+                if (isCorrect) {
+                    stats[subj].cor++;
+                    stats[subj].marks += 4;
+                    totalCor++;
+                    totalScore += 4;
+                } else {
+                    stats[subj].inc++;
+                    if(qType === 'mcq') {
+                        stats[subj].marks -= 1; // Negative marking for MCQ
+                        totalScore -= 1;
+                    } // 0 negative marking for numerical
+                    totalInc++;
+                }
+            }
+        });
+
+        document.getElementById('rc-score').innerText = totalScore + " / " + (questions.length * 4);
+        document.getElementById('rc-correct').innerText = totalCor;
+        document.getElementById('rc-incorrect').innerText = totalInc;
+        
+        let accuracy = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) : 0;
+        document.getElementById('rc-accuracy').innerText = accuracy + "%";
+
+        ['Physics', 'Chemistry', 'Mathematics'].forEach(sub => {
+            let pre = sub.substring(0,3).toLowerCase();
+            document.getElementById(`${pre}-att`).innerText = stats[sub].att;
+            document.getElementById(`${pre}-cor`).innerText = stats[sub].cor;
+            document.getElementById(`${pre}-inc`).innerText = stats[sub].inc;
+            document.getElementById(`${pre}-marks`).innerText = stats[sub].marks;
+        });
+    }
+
+    // Timer Logic (180 Minutes)
+    let time = 180 * 60;
+    let timerInterval = setInterval(() => {
+        let mins = Math.floor(time / 60);
+        let secs = time % 60;
+        document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        
+        if(time <= 0) {
+            clearInterval(timerInterval);
+            alert("Time is up! Auto-submitting the test.");
+            generateReportCard();
+        }
+        time--;
+    }, 1000);
+
+    // Initialize
+    loadQuestion(0);
+</script>
+
+</body>
+</html>
